@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../core/themes/app_colors.dart';
 import '../../../widgets/section_header.dart';
 import '../../../widgets/course_card.dart';
+import 'video_player_screen.dart';
+import 'quiz_screen.dart';
+import '../../chat_ai/screens/chat_screen.dart';
+import '../../certificates/screens/certificates_screen.dart';
 
 class StudentDashboardScreen extends StatelessWidget {
   const StudentDashboardScreen({super.key});
@@ -23,7 +28,7 @@ class StudentDashboardScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 _buildHeroBanner(),
                 const SizedBox(height: 24),
-                _buildQuickActions(),
+                _buildQuickActions(context),
                 const SizedBox(height: 32),
                 SectionHeader(title: 'Categories', onSeeAll: () {}),
                 const SizedBox(height: 16),
@@ -152,40 +157,51 @@ class StudentDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildQuickActions() {
+  Widget _buildQuickActions(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildActionItem(Icons.video_camera_front, 'Live Class', Colors.purple),
-        _buildActionItem(Icons.smart_toy, 'AI Tutor', Colors.teal),
-        _buildActionItem(Icons.quiz, 'Quizzes', Colors.orange),
-        _buildActionItem(Icons.workspace_premium, 'Certificate', Colors.blue),
+        _buildActionItem(Icons.video_camera_front, 'Live Class', Colors.purple, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoPlayerScreen()));
+        }),
+        _buildActionItem(Icons.smart_toy, 'AI Tutor', Colors.teal, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen()));
+        }),
+        _buildActionItem(Icons.quiz, 'Quizzes', Colors.orange, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const QuizScreen()));
+        }),
+        _buildActionItem(Icons.workspace_premium, 'Certificate', Colors.blue, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const CertificatesScreen()));
+        }),
       ],
     );
   }
 
-  Widget _buildActionItem(IconData icon, String label, Color color) {
-    return Column(
-      children: [
-        Container(
-          width: 60,
-          height: 60,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(16),
+  Widget _buildActionItem(IconData icon, String label, Color color, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            width: 60,
+            height: 60,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Icon(icon, color: color, size: 28),
           ),
-          child: Icon(icon, color: color, size: 28),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -227,21 +243,21 @@ class StudentDashboardScreen extends StatelessWidget {
             title: 'Complete HTML/CSS Bootcamp',
             category: 'Web Development',
             progress: '12 / 40 Lessons',
-            icon: Icons.html,
+            icon: FontAwesomeIcons.html5,
             color: Colors.orange,
           ),
           CourseCard(
             title: 'Flutter for Beginners',
             category: 'App Development',
             progress: '5 / 25 Lessons',
-            icon: Icons.flutter_dash,
+            icon: FontAwesomeIcons.mobileScreenButton,
             color: Colors.blue,
           ),
           CourseCard(
             title: 'React.js Masterclass',
             category: 'Web Development',
             progress: '0 / 50 Lessons',
-            icon: Icons.javascript,
+            icon: FontAwesomeIcons.react,
             color: Colors.cyan,
           ),
         ],

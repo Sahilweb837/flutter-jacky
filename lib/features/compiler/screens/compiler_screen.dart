@@ -11,6 +11,8 @@ class CompilerScreen extends StatefulWidget {
 class _CompilerScreenState extends State<CompilerScreen> {
   String _selectedLanguage = 'HTML/CSS/JS';
   final _codeController = TextEditingController();
+  String _consoleOutput = 'Console Output...';
+  bool _isRunning = false;
 
   @override
   void initState() {
@@ -27,15 +29,23 @@ class _CompilerScreenState extends State<CompilerScreen> {
         backgroundColor: AppColors.surface,
         elevation: 0,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.play_arrow, color: AppColors.primary),
-            onPressed: () {
-              // TODO: Implement Run Code
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Executing Code...')),
-              );
-            },
-          ),
+          _isRunning 
+            ? const Padding(padding: EdgeInsets.all(16.0), child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
+            : IconButton(
+                icon: const Icon(Icons.play_arrow, color: AppColors.primary),
+                onPressed: () {
+                  setState(() {
+                    _isRunning = true;
+                    _consoleOutput = 'Executing code...';
+                  });
+                  Future.delayed(const Duration(seconds: 1), () {
+                    setState(() {
+                      _isRunning = false;
+                      _consoleOutput = '> Build finished successfully.\n> ' + _codeController.text.substring(0, _codeController.text.length > 20 ? 20 : _codeController.text.length) + '... compiled.';
+                    });
+                  });
+                },
+              ),
         ],
       ),
       body: Column(
@@ -66,6 +76,7 @@ class _CompilerScreenState extends State<CompilerScreen> {
             ),
           ),
           Expanded(
+            flex: 2,
             child: Container(
               margin: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -80,6 +91,31 @@ class _CompilerScreenState extends State<CompilerScreen> {
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.all(16),
                 ),
+              ),
+            ),
+          ),
+          // Console Output
+          Expanded(
+            flex: 1,
+            child: Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('CONSOLE', style: TextStyle(color: Colors.grey, fontSize: 12, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  Text(
+                    _consoleOutput,
+                    style: TextStyle(color: _consoleOutput.contains('error') ? Colors.red : Colors.greenAccent, fontFamily: 'monospace'),
+                  ),
+                ],
               ),
             ),
           ),

@@ -22,6 +22,7 @@ dependencies:
   # UI / UX Enhancements
   google_fonts: ^6.2.1
   flutter_svg: ^2.0.10
+  font_awesome_flutter: ^10.7.0
 
   cupertino_icons: ^1.0.6
 

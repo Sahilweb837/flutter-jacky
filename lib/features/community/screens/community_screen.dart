@@ -30,6 +30,30 @@ class CommunityScreen extends StatelessWidget {
   }
 
   Widget _buildCommunityPost() {
+    return const _CommunityPost();
+  }
+}
+
+class _CommunityPost extends StatefulWidget {
+  const _CommunityPost();
+
+  @override
+  State<_CommunityPost> createState() => _CommunityPostState();
+}
+
+class _CommunityPostState extends State<_CommunityPost> {
+  bool _isLiked = false;
+  int _likes = 120;
+
+  void _toggleLike() {
+    setState(() {
+      _isLiked = !_isLiked;
+      _likes += _isLiked ? 1 : -1;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -82,8 +106,15 @@ class CommunityScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    IconButton(icon: const Icon(Icons.thumb_up_outlined, size: 20), onPressed: () {}),
-                    const Text('120'),
+                    IconButton(
+                      icon: Icon(
+                        _isLiked ? Icons.favorite : Icons.favorite_outline, 
+                        size: 20, 
+                        color: _isLiked ? Colors.red : AppColors.textSecondary
+                      ), 
+                      onPressed: _toggleLike,
+                    ),
+                    Text('$_likes'),
                     const SizedBox(width: 16),
                     IconButton(icon: const Icon(Icons.comment_outlined, size: 20), onPressed: () {}),
                     const Text('35'),
